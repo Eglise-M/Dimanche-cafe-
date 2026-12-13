@@ -6,12 +6,33 @@
     <title>Café du dimanche – Inscriptions</title>
     <link rel="icon" type="image/jpeg" href="IMG_7520.jpg">
     <link rel="apple-touch-icon" href="IMG_7520.jpg">
+    <link rel="preconnect" href="https://script.google.com">
+    <link rel="preconnect" href="https://script.googleusercontent.com">
     <style>
-        body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #fff; }
+        body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #fff; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+        #splash {
+            position: fixed; inset: 0; background: #e4003a; color: #fff;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            z-index: 10; transition: opacity 0.3s ease;
+        }
+        #splash img { width: 110px; height: 110px; border-radius: 24px; margin-bottom: 16px; object-fit: cover; }
+        #splash p { margin: 0; font-weight: 700; font-size: 1.05rem; opacity: 0.95; }
         iframe { width: 100%; height: 100%; border: none; display: block; }
     </style>
 </head>
 <body>
-    <iframe src="https://script.google.com/macros/s/AKfycbxTq1rA-RPZtB406PJwRAevVkf1Ud7Og9chntNHjCQ1q-ax9076Q4yuuFL9itL8WS0_/exec"></iframe>
+    <div id="splash">
+        <img src="IMG_7520.jpg" alt="Café du dimanche">
+        <p>Chargement du planning…</p>
+    </div>
+    <iframe id="appFrame" src="https://script.google.com/macros/s/AKfycbxTq1rA-RPZtB406PJwRAevVkf1Ud7Og9chntNHjCQ1q-ax9076Q4yuuFL9itL8WS0_/exec"></iframe>
+    <script>
+        var frame = document.getElementById('appFrame');
+        var splash = document.getElementById('splash');
+        frame.onload = function() {
+            splash.style.opacity = '0';
+            setTimeout(function() { splash.style.display = 'none'; }, 300);
+        };
+    </script>
 </body>
 </html>
